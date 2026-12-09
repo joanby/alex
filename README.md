@@ -1,5 +1,7 @@
 # Alex - el Explicador Agentic Learning Equities
 
+> **Actualización 2026.** Si empiezas el curso hoy, usa la rama [`update-2026`](https://github.com/joanby/alex/tree/update-2026): tiene el código al día para que funcione con las versiones actuales. Qué se ha cambiado y por qué está en su [`CAMBIOS-2026.md`](https://github.com/joanby/alex/blob/update-2026/CAMBIOS-2026.md). Para usarla: `git clone -b update-2026 https://github.com/joanby/alex.git` (o `git checkout update-2026` si ya lo tienes clonado).
+
 ## Planificador Financiero SaaS Empresarial Multiagente
 
 ![Imagen del Curso](assets/alex.png)
