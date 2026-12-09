@@ -49,6 +49,16 @@ Alex es el proyecto de la Semana 3 (Días 3 a 5) y la Semana 4 de «Ingeniería 
 
 Se comprobaron con `curl` todos los enlaces del repositorio. Los que no dan 200 son ejemplos, raíces de APIs o consolas que piden sesión.
 
+## 6. `gpt-4.1-mini` se apaga el 14 de enero de 2027 (9 de diciembre de 2026)
+
+**Qué pasaba.** Según la tabla «Upcoming deprecations» de la [página de retiradas de OpenAI](https://developers.openai.com/api/docs/deprecations), consultada el 9 de diciembre de 2026, `gpt-4.1-mini` se apaga el **14 de enero de 2027** y su sustituto recomendado es `gpt-6-luna`. Lo usa `backend/researcher/test_local.py`, la prueba local del researcher (el researcher desplegado va por Bedrock y no cambia).
+
+**Qué cambia.** `backend/researcher/test_local.py`: `model="gpt-4.1-mini"` → `model="gpt-6-luna"`.
+
+`gpt-6-luna` es un modelo de razonamiento. Según [su ficha](https://developers.openai.com/api/docs/models/gpt-6-luna), por Chat Completions solo admite *function calling* con `reasoning_effort` en `none`, pero el Agents SDK va por la Responses API, que admite herramientas con este modelo. En `openai-agents` 0.2.11 (la de `uv.lock`), los ajustes por defecto solo cambian si el modelo por defecto es un `gpt-5`; con un modelo explícito, `ModelSettings` deja `temperature` y `top_p` en `None` y no los envía.
+
+**Cómo se ha comprobado.** Con el entorno de `uv.lock` (`openai` 1.106.1, `openai-agents` 0.2.11), `test_local.py` importa, y el mismo agente (sin el servidor MCP de Playwright, con la herramienta `ingest_financial_document`) contra un servidor falso local: la petición va a `/v1/responses` con `model: "gpt-6-luna"`, la herramienta y sin `temperature` ni `top_p`. **No se ha probado con una llamada real a OpenAI**, porque no tenemos clave.
+
 ## Lo que hemos revisado y no hace falta tocar
 
 - **Langfuse.** La versión 5 quitó `start_as_current_span`, que usa el juez del Reporter. El repo fija Langfuse 3.3.4 en `uv.lock`, y `package_docker.py` empaqueta exactamente esa versión (`uv export`), que sí lo tiene. **Si actualizas Langfuse por tu cuenta** (`uv add langfuse` o `uv lock --upgrade`), ese código deja de funcionar.
@@ -60,6 +70,7 @@ Se comprobaron con `curl` todos los enlaces del repositorio. Los que no dan 200 
 
 - El patrón de búsqueda de Chrome en `mcp_servers.py` (`chrome-linux*` en lugar de `chrome-linux`) y un comentario encima.
 - La salida de `terraform apply` en la Guía 3 propone el `curl` con `text`.
+- `test_local.py` usa `gpt-6-luna` en lugar de `gpt-4.1-mini`.
 
 ## Lo que no se ha ejecutado
 
