@@ -2,6 +2,8 @@
 
 En esta guía, desplegarás el servicio Alex Researcher: un agente de IA que genera investigaciones de inversión y las almacena automáticamente en tu base de conocimientos.
 
+> ⚠️ **Aviso 2026: App Runner ya no admite clientes nuevos.** AWS cerró App Runner a cuentas que no lo usaban antes; quien ya lo tenía puede seguir usándolo con normalidad. Si tu cuenta es nueva, el Paso 3 (crear el servicio App Runner) no funcionará. Lo anuncia AWS aquí: [AWS App Runner availability change](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html). La alternativa que recomienda AWS es [Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html), que despliega la misma imagen de contenedor desde ECR. Los Pasos 0 a 2 (Bedrock, ECR, IAM y la imagen Docker) te sirven igual.
+
 ## Prerrequisitos
 
 Antes de comenzar, asegúrate de tener:
@@ -51,6 +53,8 @@ graph LR
 ## Paso 0: Solicita acceso a los modelos Bedrock
 
 Researcher utiliza AWS Bedrock con el modelo open-source OSS 120B de OpenAI. Primero necesitas solicitar acceso a este modelo.
+
+> ⚠️ **Actualización 2026:** en las regiones comerciales la página **Model access** ya no tiene solicitud que enviar: Bedrock activa la mayoría de los modelos la primera vez que los invocas (con los de terceros, la primera invocación necesita permisos de AWS Marketplace; lo explica la misma página). Si no encuentras los botones de los pasos 4 a 9, sáltatelos. Fuente: [Access Amazon Bedrock foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html).
 
 ### Solicitar acceso al modelo - Estas instrucciones son para modelos OSS, pero también puedes usar Nova en us-east-1 o en tu región (más económico y sencillo)
 
@@ -352,7 +356,7 @@ terraform output scheduler_status
 
 ### Monitorea la investigación automatizada
 
-El scheduler llamará a tu endpoint `/research/auto` cada 2 horas. Puedes:
+El scheduler llamará a tu endpoint `/research` (con `POST` y un cuerpo vacío, para que el agente elija el tema) cada 2 horas. Puedes:
 
 1. Ver los logs de Lambda para ver cuándo se ejecuta:
 ```bash

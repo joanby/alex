@@ -31,7 +31,7 @@ graph TB
     APIGW -->|Invocar| Lambda
     
     EventBridge -->|Cada 2 horas| SchedulerLambda
-    SchedulerLambda -->|Llamada /research/auto| AppRunner
+    SchedulerLambda -->|POST /research| AppRunner
     
     Lambda -->|Obtener Embeddings| SageMaker
     Lambda -->|Guardar Vectores| S3Vectors

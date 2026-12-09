@@ -580,7 +580,7 @@ Ideas para mejorar:
 
 ### Sigue Aprendiendo
 
-Continúa con la [Guía 8](8_observability.md) donde añadirás:
+Continúa con la [Guía 8](8_enterprise.md) donde añadirás:
 - Monitorización completa con CloudWatch
 - Trazado distribuido con X-Ray
 - Escaneo de seguridad

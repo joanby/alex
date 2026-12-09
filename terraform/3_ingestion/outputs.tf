@@ -39,6 +39,6 @@ output "setup_instructions" {
     curl -X POST ${aws_api_gateway_stage.api.invoke_url}/ingest \
       -H "x-api-key: <tu-api-key>" \
       -H "Content-Type: application/json" \
-      -d '{"content": "Documento de prueba", "metadata": {"source": "test"}}'
+      -d '{"text": "Documento de prueba", "metadata": {"source": "test"}}'
   EOT
 }

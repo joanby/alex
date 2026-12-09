@@ -263,6 +263,12 @@ Mientras tu endpoint está funcionando, revisa sus métricas en CloudWatch:
 aws cloudwatch get-metric-statistics --namespace "AWS/SageMaker" --metric-name "Invocations" --dimensions Name=EndpointName,Value=alex-embedding-endpoint --start-time $(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%S) --end-time $(date -u +%Y-%m-%dT%H:%M:%S) --period 300 --statistics Sum --region $(aws configure get region)
 ```
 
+En macOS, `date -d` no existe (da «illegal option -- d»). Usa esta versión, que solo cambia `-d '1 hour ago'` por `-v-1H`:
+
+```bash
+aws cloudwatch get-metric-statistics --namespace "AWS/SageMaker" --metric-name "Invocations" --dimensions Name=EndpointName,Value=alex-embedding-endpoint --start-time $(date -u -v-1H +%Y-%m-%dT%H:%M:%S) --end-time $(date -u +%Y-%m-%dT%H:%M:%S) --period 300 --statistics Sum --region $(aws configure get region)
+```
+
 Esto muestra cómo SageMaker rastrea automáticamente el uso del modelo: ¡esencial para MLOps!
 
 ## Resolución de Problemas

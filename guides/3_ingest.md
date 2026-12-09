@@ -230,4 +230,4 @@ Si deseas destruir la infraestructura para evitar costes:
 terraform destroy
 ```
 
-**Nota**: Esto destruirá TODOS los recursos incluyendo tu endpoint de SageMaker. Hazlo solamente si has terminado por completo el proyecto.
+**Nota**: Desde `terraform/3_ingestion` esto destruye los recursos de esta guía (Lambda, API Gateway, clave de API y bucket). El endpoint de SageMaker es de la Guía 2 y no se toca: se destruye con `terraform destroy` desde `terraform/2_sagemaker`. Hazlo solamente si has terminado por completo el proyecto.

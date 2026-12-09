@@ -28,7 +28,8 @@ def create_playwright_mcp_server(timeout_seconds=60):
     import glob
     if os.path.exists("/.dockerenv") or os.environ.get("AWS_EXECUTION_ENV"):
         # Busca dinámicamente el ejecutable de Chrome instalado
-        chrome_paths = glob.glob("/root/.cache/ms-playwright/chromium-*/chrome-linux/chrome")
+        # chrome-linux* cubre las dos carpetas: chrome-linux (Playwright < 1.57) y chrome-linux64 (>= 1.57)
+        chrome_paths = glob.glob("/root/.cache/ms-playwright/chromium-*/chrome-linux*/chrome")
         if chrome_paths:
             # Usa la primera (debería haber solo una) instalación de Chrome encontrada
             chrome_path = chrome_paths[0]

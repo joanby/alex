@@ -165,7 +165,7 @@ async def test_bedrock():
         session = boto3.Session()
         actual_region = session.region_name
 
-        # Intentar crear el cliente de Bedrock explícitamente en us-west-2
+        # Intentar crear el cliente de Bedrock explícitamente en us-east-1
         client = boto3.client("bedrock-runtime", region_name="us-east-1")
 
         # Depuración: Listar modelos para verificar conexión

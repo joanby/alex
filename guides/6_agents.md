@@ -181,7 +181,7 @@ Abre `backend/retirement/agent.py`. Este agente:
 - Ejecuta simulaciones Monte Carlo
 - Proyecta escenarios de jubilación
 - Calcula probabilidades de éxito
-- Usa herramientas para guardar proyecciones
+- No usa herramientas (`tools = []`): el handler guarda las proyecciones en la base de datos
 
 Consulta `backend/retirement/templates.py` para la lógica de planificación de retiro.
 
@@ -494,14 +494,13 @@ Veamos qué crearon nuestros agentes en la base de datos:
 **En el directorio**: `backend`
 
 ```bash
-uv run check_jobs.py
+uv run check_job_details.py
 ```
 
-Esto muestra los trabajos de análisis recientes con su estado y resultados:
-- IDs de trabajo y timestamps
-- Información del usuario
-- Estado (pendiente, procesando, completado)
-- Tamaño del resultado de cada agente
+Esto busca el trabajo completado más reciente y muestra:
+- Su ID y sus timestamps
+- Su estado
+- El tamaño del resultado de cada agente
 
 ## Paso 11: Explora la Consola de AWS
 
@@ -599,7 +598,7 @@ Cada agente usa herramientas de manera diferente:
 - **Tagger**: Sin herramientas (solo salida estructurada)
 - **Reporter**: Herramientas para acceder a S3 Vectors y escribir en la base de datos
 - **Charter**: Sin herramientas (regresa JSON directo)
-- **Retirement**: Herramientas para escribir en la base de datos
+- **Retirement**: Sin herramientas (el handler guarda el resultado en la base de datos)
 - **Planner**: Herramientas para invocar otros agentes y finalizar
 
 Esto evita el conflicto entre herramientas y salidas estructuradas en OpenAI Agents SDK.
